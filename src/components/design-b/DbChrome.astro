@@ -1,0 +1,64 @@
+---
+// Direction B top of page: the navy utility strip, the white header with the Apply button, and the
+// "I am" audience bar. Below 1100px the strip is one line, the header is logo + Apply + a menu button
+// (a native popover panel: Escape closes it and focus returns to the button), and the audience bar is a 2x2 grid.
+import { dbShell as s } from '../../data/design-b';
+import DbIcon from './DbIcon.astro';
+
+interface Props { current?: string }
+const { current = '' } = Astro.props;
+const here = (href: string) => (href.split('#')[0] === current ? 'page' : undefined);
+---
+
+<div class="db-strip">
+  <div class="db-wrap db-strip-in">
+    <span class="db-strip-text">{s.strip.text}</span>
+    <span class="db-strip-short">{s.strip.textShort}</span>
+    <a class="db-strip-apply" href={s.strip.shortLink.href}>{s.strip.shortLink.label}</a>
+    <div class="db-strip-links">
+      {s.strip.links.map((l) => <a href={l.href}><DbIcon name={l.icon} size={16} />{l.label}</a>)}
+    </div>
+  </div>
+</div>
+
+<header class="db-header">
+  <div class="db-wrap db-header-in">
+    <a class="db-logo" href={s.header.home}><img src="/logo/logo.svg" alt={s.header.logoAlt} width="104" height="54" /></a>
+    <nav class="db-nav" aria-label="Main">
+      {s.header.nav.map((l) => <a href={l.href} aria-current={here(l.href)}>{l.label}</a>)}
+    </nav>
+    <a class="db-btn db-apply" href={s.header.apply.href}><span class="db-apply-long">{s.header.apply.label}</span><span class="db-apply-short">{s.header.applyShort}</span></a>
+    <button type="button" class="db-menu-btn" popovertarget="db-panel" aria-label={s.header.menuOpen} aria-controls="db-panel" aria-expanded="false">
+      <DbIcon name="menu" />
+    </button>
+  </div>
+  <div id="db-panel" class="db-panel" popover aria-label={s.header.menuTitle}>
+    <div class="db-panel-top">
+      <a class="db-logo" href={s.header.home}><img src="/logo/logo.svg" alt={s.header.logoAlt} width="104" height="54" /></a>
+      <button type="button" class="db-menu-btn" popovertarget="db-panel" popovertargetaction="hide" aria-label={s.header.menuClose} autofocus>
+        <DbIcon name="close" />
+      </button>
+    </div>
+    <nav aria-label="Main menu">
+      {s.header.nav.map((l) => <a href={l.href} aria-current={here(l.href)}>{l.label}</a>)}
+    </nav>
+    <a class="db-btn" href={s.header.apply.href}>{s.header.apply.label}</a>
+  </div>
+</header>
+
+<nav class="db-aud" aria-label={s.audience.ariaLabel}>
+  <div class="db-wrap db-aud-in">
+    <span class="db-aud-label">{s.audience.label}</span>
+    {s.audience.links.map((l) => <a href={l.href}>{l.label}</a>)}
+  </div>
+</nav>
+
+<script>
+  // Keep aria-expanded in step with the panel and close it when a link inside it is followed.
+  const panel = document.getElementById('db-panel');
+  const opener = document.querySelector<HTMLButtonElement>('.db-menu-btn[aria-controls="db-panel"]');
+  if (panel && opener) {
+    panel.addEventListener('toggle', (e) => opener.setAttribute('aria-expanded', String((e as ToggleEvent).newState === 'open')));
+    panel.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) panel.hidePopover(); });
+  }
+</script>

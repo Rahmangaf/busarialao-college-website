@@ -1,0 +1,33 @@
+---
+// Layout for the Direction B preview (/preview/design-b/*). Standalone: it does not use BaseLayout or the v1
+// shell, and all of its styles are scoped under .db in src/styles/design-b/design-b.css, so no other page changes.
+// Always noindex. Fonts: Inter, self-hosted (preview-fonts.css).
+import '../styles/preview-fonts.css';
+import '../styles/design-b/design-b.css';
+import DbChrome from '../components/design-b/DbChrome.astro';
+import DbFooter from '../components/design-b/DbFooter.astro';
+
+interface Props { title: string; description?: string }
+const { title, description } = Astro.props;
+const current = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+    {description && <meta name="description" content={description} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+  </head>
+  <body class="db-body" id="top">
+    <div class="db">
+      <a class="db-skip" href="#main">Skip to content</a>
+      <DbChrome current={current} />
+      <main id="main"><slot /></main>
+      <DbFooter />
+    </div>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+---
+// "Visit us" band: photo under a navy gradient with the phone form. The form has no destination yet, so it
+// is a preview: it checks that a number was entered and says nothing has been sent (open question 18).
+import { dbForms } from '../../data/design-b';
+import DbPhoto from './DbPhoto.astro';
+
+interface Props {
+  kicker: string; heading: string; text: string; photo: string;
+  form: { label: string; placeholder: string; button: string };
+  alt: { label: string; href: string };
+}
+const { kicker, heading, text, photo, form, alt } = Astro.props;
+---
+
+<section class="db-visit" id="visit">
+  <div class="db-ph"><DbPhoto name={photo} sizes="100vw" widths={[828, 1280, 1672]} /></div>
+  <div class="db-visit-shade"></div>
+  <div class="db-wrap db-visit-in">
+    <div class="db-visit-copy">
+      <span class="db-kick db-gold">{kicker}</span>
+      <h2>{heading}</h2>
+      <p>{text}</p>
+      <form data-db-visit novalidate>
+        <input id="db-visit-phone" type="tel" name="phone" aria-label={form.label} placeholder={form.placeholder} autocomplete="tel" inputmode="tel" aria-describedby="db-visit-msg" />
+        <button class="db-btn" type="submit">{form.button}</button>
+      </form>
+      <p class="db-vmsg" id="db-visit-msg" role="status" data-error={dbForms.phoneError} data-notice={dbForms.previewNotice}></p>
+      <a class="db-lnk" href={alt.href}>{alt.label}</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const phoneOk = (v: string) => /^\+?\d{7,15}$/.test(v.replace(/[\s\-().]/g, ''));
+  document.querySelectorAll<HTMLFormElement>('[data-db-visit]').forEach((form) => {
+    const input = form.querySelector('input');
+    const msg = form.parentElement?.querySelector<HTMLElement>('.db-vmsg');
+    if (!input || !msg) return;
+    const show = (t: string, bad: boolean) => {
+      msg.textContent = t;
+      msg.classList.toggle('is-error', bad);
+      if (bad) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+    };
+    input.addEventListener('input', () => { if (input.getAttribute('aria-invalid') && phoneOk(input.value)) show('', false); });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault(); // nothing is ever sent from this preview
+      if (!phoneOk(input.value)) { show(msg.dataset.error || '', true); input.focus(); } else show(msg.dataset.notice || '', false);
+    });
+  });
+</script>

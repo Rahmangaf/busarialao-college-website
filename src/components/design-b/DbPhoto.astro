@@ -1,0 +1,20 @@
+---
+// A photograph that fills its parent. Photos come from the shared photo map (src/data/v1-photos.ts), so they
+// are the existing optimised WebPs; Astro builds the responsive sizes.
+import { Image } from 'astro:assets';
+import { photo } from '../../data/v1-photos';
+
+interface Props {
+  name: string;
+  alt?: string;
+  focus?: string;
+  focusMobile?: string;
+  sizes?: string;
+  widths?: number[];
+  loading?: 'eager' | 'lazy';
+}
+const { name, alt = '', focus, focusMobile, sizes = '(max-width: 700px) 100vw, 700px', widths = [480, 828, 1280], loading = 'lazy' } = Astro.props;
+const style = focus || focusMobile ? `--fp:${focus ?? '50% 50%'};--fpm:${focusMobile ?? focus ?? '50% 50%'}` : undefined;
+---
+
+<Image src={photo(name)} alt={alt} widths={widths} sizes={sizes} loading={loading} style={style} />
