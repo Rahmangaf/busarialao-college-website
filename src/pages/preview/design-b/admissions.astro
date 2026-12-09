@@ -1,0 +1,74 @@
+---
+// Direction B admissions preview (frames B_Admissions and B_AdmissionsMobile). Not linked from the site; noindex.
+import DesignBLayout from '../../../layouts/DesignBLayout.astro';
+import DbIcon from '../../../components/design-b/DbIcon.astro';
+import DbPhoto from '../../../components/design-b/DbPhoto.astro';
+import DbVisit from '../../../components/design-b/DbVisit.astro';
+import { dbAdmissions as c } from '../../../data/design-b';
+---
+
+<DesignBLayout title={c.meta.title}>
+  <div class="db-crumb">
+    <nav class="db-wrap" aria-label="Breadcrumb">
+      <a href={c.breadcrumb.homeHref}>{c.breadcrumb.home}</a> <span aria-hidden="true">/</span> <span aria-current="page">{c.breadcrumb.current}</span>
+    </nav>
+  </div>
+
+  <section class="db-pagehero">
+    <div class="db-ph"><DbPhoto name={c.hero.photo} alt={c.hero.alt} focus={c.hero.focus} sizes="100vw" widths={[640, 1000, 1400, 1800]} loading="eager" /></div>
+    <div class="db-pagehero-shade"></div>
+    <div class="db-wrap db-pagehero-in">
+      <span class="db-kick db-gold">{c.hero.kicker}</span>
+      <h1>{c.hero.title}</h1>
+    </div>
+  </section>
+
+  <div class="db-wrap db-intro">
+    <div>
+      <h2>{c.intro.heading}</h2>
+      <p>{c.intro.text}</p>
+    </div>
+    <div class="db-startbox">
+      <b>{c.intro.box.title}</b>
+      <a class="db-btn" href={c.intro.box.primary.href}>{c.intro.box.primary.label}</a>
+      <a class="db-lnk" href={c.intro.box.secondary.href}>{c.intro.box.secondary.label}</a>
+    </div>
+  </div>
+
+  <div class="db-wrap db-bigtiles">
+    {c.tiles.map((t) => (
+      <a href={t.href}>
+        <span class="db-ic"><DbIcon name={t.icon} /></span>
+        <span class="l">{t.label}</span>
+        <DbIcon name="arrow" />
+      </a>
+    ))}
+  </div>
+
+  <section class="db-sec" id="how-it-works">
+    <div class="db-wrap">
+      <span class="db-kick">{c.steps.kicker}</span>
+      <h2 class="db-h2" style="margin-top:14px">{c.steps.heading}</h2>
+      <ol class="db-steps">
+        {c.steps.items.map((s, i) => (
+          <li class="db-card db-step">
+            <span class="n">{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="db-sec">
+    <div class="db-wrap db-quick">
+      <b>{c.quick.title}</b>
+      <div class="db-quick-links">
+        {c.quick.links.map((l) => <a href={l.href}>{l.label}</a>)}
+      </div>
+    </div>
+  </section>
+
+  <DbVisit kicker={c.visit.kicker} heading={c.visit.heading} text={c.visit.text} photo={c.visit.photo} form={c.visit.form} alt={c.visit.alt} />
+</DesignBLayout>
