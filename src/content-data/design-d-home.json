@@ -1,0 +1,75 @@
+{
+  "meta": { "title": "Busarialao College — Direction D" },
+  "hero": {
+    "kicker": "Since {foundedYear} · Ilorin, Kwara State",
+    "title": "Nurturing scientific minds, inspiring the future",
+    "text": "A science-focused day and boarding secondary school, JSS1 to SS3.",
+    "primary": { "label": "Apply for {session}", "href": "/preview/design-d/admissions/#how-to-apply" },
+    "secondary": { "label": "Book a tour", "href": "/contact/?interest=tour" },
+    "photo": "graduating-class",
+    "focus": "50% 25%",
+    "alt": "The graduating class on the school steps"
+  },
+  "join": {
+    "kicker": "Join us",
+    "heading": "Choose how your child joins",
+    "cards": [
+      { "title": "Day school", "text": "Classes Monday to Friday, JSS1 to SS3.", "photo": "students-walking", "focus": "50% 30%", "href": "/boarding/" },
+      { "title": "Boarding", "text": "A second home on campus.", "photo": "dormitory-study", "focus": "35% 45%", "href": "/boarding/" }
+    ]
+  },
+  "paths": [
+    { "icon": "calendar", "title": "Entrance exam", "text": "{examDate}, on campus.", "photo": "exam-session", "href": "/preview/design-d/admissions/" },
+    { "icon": "wallet", "title": "Admission form", "text": "{applicationFee} form fee.", "photo": "courtyard", "href": "/preview/design-d/admissions/#how-to-apply" },
+    { "icon": "pin", "title": "Campus tours", "text": "Monday to Friday, 9am to 2pm.", "photo": "students-walking", "href": "/contact/?interest=tour" }
+  ],
+  "welcome": {
+    "kicker": "Welcome to Busarialao",
+    "heading": "A college built on the laboratory",
+    "text": "We began in 2003 as Top Tutors and became a college in {foundedYear} with nine pioneer learners. Today science is taught where it comes alive: in our Chemistry, Physics, Biology and ICT laboratories.",
+    "button": { "label": "Our story", "href": "/about/" },
+    "photo": "chemistry-lab",
+    "alt": "Students running a titration in the chemistry lab"
+  },
+  "record": {
+    "kicker": "The record",
+    "heading": "Why parents choose Busarialao",
+    "photo": "courtyard",
+    "stats": [
+      { "value": "95.5%", "label": "WASSCE general percentage passed", "note": "Class of 2025" },
+      { "value": "90%", "label": "University admission", "note": "2025 graduates" },
+      { "value": "{foundedYear}", "label": "Year founded", "note": "Nine pioneer learners" },
+      { "value": "4", "label": "Science laboratories", "note": "Chem, Physics, Bio, ICT" }
+    ]
+  },
+  "news": {
+    "kicker": "What’s on",
+    "heading": "News and key dates",
+    "cards": [
+      { "kicker": "News", "title": "Celebrating {years} years of teaching science in Ilorin", "photo": "football", "href": "/20-years/" },
+      { "kicker": "Award", "title": "First position, SBIO Mathematics Quiz Competition, May 2025", "photo": "graduating-class", "href": "/news/" }
+    ],
+    "dates": {
+      "title": "Key dates",
+      "items": [
+        { "date": "{examDate}", "title": "Entrance exam", "text": "On campus, for JSS1 entry" },
+        { "big": "Mon", "small": "to Fri", "title": "Campus tours", "text": "9am to 2pm, by appointment" }
+      ],
+      "link": { "label": "Full calendar →", "href": "/news/" }
+    },
+    "all": { "label": "All news →", "href": "/news/" }
+  },
+  "life": {
+    "kicker": "Student life",
+    "heading": "Take a look around",
+    "photos": [
+      { "caption": "Chemistry lab", "photo": "chemistry-lab" },
+      { "caption": "Biology practical", "photo": "biology-lab" },
+      { "caption": "ICT room", "photo": "computer-lab" },
+      { "caption": "Boarding house", "photo": "dormitory-study" },
+      { "caption": "Sport", "photo": "football" },
+      { "caption": "Exam season", "photo": "exam-session" }
+    ],
+    "button": { "label": "Book a campus tour", "href": "/contact/?interest=tour" }
+  }
+}

@@ -1,0 +1,73 @@
+---
+// Direction D admissions preview (frames D_Admissions and D_AdmissionsMobile). Not linked from the site; noindex.
+import DesignDLayout from '../../../layouts/DesignDLayout.astro';
+import DdIcon from '../../../components/design-d/DdIcon.astro';
+import DdPhoto from '../../../components/design-d/DdPhoto.astro';
+import { ddAdmissions as c } from '../../../data/design-d';
+---
+
+<DesignDLayout title={c.meta.title}>
+  <section class="dd-pagehero">
+    <div class="dd-ph"><DdPhoto name={c.hero.photo} alt={c.hero.alt} sizes="100vw" widths={[640, 1000, 1400, 1800]} loading="eager" /></div>
+    <div class="dd-pagehero-shade"></div>
+    <div class="dd-wrap dd-pagehero-in">
+      <span class="dd-crumb"><a href={c.hero.crumb.homeHref}>{c.hero.crumb.home}</a> <span aria-hidden="true">/</span> <span aria-current="page">{c.hero.crumb.current}</span></span>
+      <h1>{c.hero.title}</h1>
+      <p>{c.hero.text}</p>
+    </div>
+  </section>
+
+  <section class="dd-factswrap">
+    <div class="dd-wrap">
+      {c.facts.map((f) => (
+        <div class="dd-fact">
+          <span class="ic"><DdIcon name={f.icon} size={26} /></span>
+          <span><span class="dd-kick">{f.label}</span><b>{f.value}</b></span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="dd-sec" id="how-to-apply">
+    <div class="dd-wrap">
+      <div class="dd-center"><span class="dd-kick">{c.steps.kicker}</span><h2 class="dd-h2">{c.steps.heading}</h2></div>
+      <ol class="dd-steps">
+        {c.steps.items.map((s, i) => (
+          <li>
+            <span class="dd-step-ic"><DdIcon name={s.icon} size={34} /><b>{i + 1}</b></span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="dd-steps-cta"><a class="dd-btn" href={c.steps.button.href}>{c.steps.button.label}</a></div>
+    </div>
+  </section>
+
+  <section class="dd-mist" style="margin-top:var(--sec)">
+    <div class="dd-wrap">
+      <div class="dd-center"><span class="dd-kick">{c.join.kicker}</span><h2 class="dd-h2">{c.join.heading}</h2></div>
+      <div class="dd-cards2">
+        {c.join.cards.map((j) => (
+          <a href={j.href} class="dd-ph dd-card-photo">
+            <DdPhoto name={j.photo} focus={j.focus} sizes="(max-width: 700px) 100vw, 610px" widths={[480, 828, 1200]} />
+            <span class="dd-card-shade"></span>
+            <span class="dd-card-body">
+              <span class="t"><i></i><b>{j.title}</b><span class="s">{j.text}</span></span>
+              <span class="dd-rnd"><DdIcon name="arrow" size={20} /></span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="dd-sec dd-quick">
+    <div class="dd-wrap">
+      <h2 class="dd-h2">{c.quick.title}</h2>
+      <div class="dd-quick-links">
+        {c.quick.links.map((l) => <a href={l.href}>{l.label}<span><DdIcon name="arrow" size={20} /></span></a>)}
+      </div>
+    </div>
+  </section>
+</DesignDLayout>

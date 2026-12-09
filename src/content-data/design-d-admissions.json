@@ -1,0 +1,44 @@
+{
+  "meta": { "title": "Admissions — Direction D" },
+  "hero": {
+    "crumb": { "home": "Home", "homeHref": "/preview/design-d/", "current": "Admissions" },
+    "title": "Admissions {session}",
+    "text": "Form, entrance exam, interview.",
+    "photo": "exam-session",
+    "alt": "Students sitting a written exam"
+  },
+  "facts": [
+    { "icon": "calendar", "label": "Entrance exam", "value": "{examDate}" },
+    { "icon": "wallet", "label": "Form fee", "value": "{applicationFee}" },
+    { "icon": "pin", "label": "Campus tours", "value": "Mon–Fri, 9am–2pm" }
+  ],
+  "steps": {
+    "kicker": "How to apply",
+    "heading": "Three steps to your offer",
+    "items": [
+      { "icon": "doc", "title": "Buy the form", "text": "Get the admission form online or at the school and pay the {applicationFee} fee." },
+      { "icon": "calendar", "title": "Sit the entrance exam", "text": "On campus, {examDate}. Maths, English, Basic Science, Social Studies." },
+      { "icon": "cap", "title": "Interview and offer", "text": "After a short interview, the admission list is published." }
+    ],
+    "button": { "label": "Start your application", "href": "#how-to-apply" }
+  },
+  "join": {
+    "kicker": "Day or boarding",
+    "heading": "Choose how your child joins",
+    "cards": [
+      { "title": "Day school", "text": "Classes Monday to Friday.", "photo": "students-walking", "focus": "50% 30%", "href": "/boarding/" },
+      { "title": "Boarding", "text": "Students can board on campus.", "photo": "dormitory-study", "focus": "35% 45%", "href": "/boarding/" }
+    ]
+  },
+  "quick": {
+    "title": "Quick links",
+    "links": [
+      { "label": "Fees & payment", "href": "/fees/" },
+      { "label": "Term dates", "href": "/news/" },
+      { "label": "Boarding", "href": "/boarding/" },
+      { "label": "Scholarships", "href": "/admissions/#scholarships" },
+      { "label": "Student portal", "href": "/portals/" },
+      { "label": "Contact admissions", "href": "/contact/" }
+    ]
+  }
+}

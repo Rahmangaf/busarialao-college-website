@@ -1,0 +1,69 @@
+---
+// Direction D top of page. Wide screens: a white header with the school's contact details (call, email, hours)
+// and the Student portal button, then a navy navigation bar with the gold Apply now button. Below 1100px the
+// header is the logo, a call button and a menu button (a native popover panel: Escape closes it and focus
+// returns to the button).
+import { ddShell as s } from '../../data/design-d';
+import DdIcon from './DdIcon.astro';
+
+interface Props { current?: string }
+const { current = '' } = Astro.props;
+const here = (href: string) => (href.split('#')[0] === current ? 'page' : undefined);
+const h = s.header;
+---
+
+<header class="dd-header">
+  <div class="dd-wrap dd-header-in">
+    <a class="dd-logo" href={h.home}><img src="/logo/logo.svg" alt={h.logoAlt} width="89" height="46" /></a>
+    <div class="dd-contact">
+      {h.contact.map((c) => (
+        c.href ? (
+          <a class="dd-contact-item" href={c.href}>
+            <span class="ic"><DdIcon name={c.icon} size={20} /></span>
+            <span><small>{c.label}</small><b>{c.value}</b></span>
+          </a>
+        ) : (
+          <div class="dd-contact-item">
+            <span class="ic"><DdIcon name={c.icon} size={20} /></span>
+            <span><small>{c.label}</small><b>{c.value}</b></span>
+          </div>
+        )
+      ))}
+    </div>
+    <a class="dd-btn dd-o dd-portal" href={h.portal.href}>{h.portal.label}</a>
+    <a class="dd-callbtn" href={h.callHref} aria-label={h.callAria}><DdIcon name="phone" size={20} /></a>
+    <button type="button" class="dd-menubtn" popovertarget="dd-panel" aria-label={h.menuOpen} aria-controls="dd-panel" aria-expanded="false">
+      <DdIcon name="menu" />
+    </button>
+  </div>
+  <div id="dd-panel" class="dd-panel" popover aria-label={h.menuTitle}>
+    <div class="dd-panel-top">
+      <a class="dd-logo" href={h.home}><img src="/logo/logo.svg" alt={h.logoAlt} width="89" height="46" /></a>
+      <button type="button" class="dd-menubtn" popovertarget="dd-panel" popovertargetaction="hide" aria-label={h.menuClose} autofocus>
+        <DdIcon name="close" />
+      </button>
+    </div>
+    <nav aria-label="Main menu">
+      {h.nav.map((l) => <a href={l.href} aria-current={here(l.href)}>{l.label}</a>)}
+    </nav>
+    <a class="dd-btn" href={h.apply.href}>{h.apply.label}</a>
+  </div>
+</header>
+
+<nav class="dd-navbar" aria-label="Main">
+  <div class="dd-wrap dd-navbar-in">
+    <div class="dd-nav">
+      {h.nav.map((l) => <a href={l.href} aria-current={here(l.href)}>{l.label}</a>)}
+    </div>
+    <a class="dd-btn" href={h.apply.href}>{h.apply.label}</a>
+  </div>
+</nav>
+
+<script>
+  const panel = document.getElementById('dd-panel');
+  const opener = document.querySelector<HTMLButtonElement>('.dd-menubtn[aria-controls="dd-panel"]');
+  if (panel && opener) {
+    panel.addEventListener('toggle', (e) => opener.setAttribute('aria-expanded', String((e as ToggleEvent).newState === 'open')));
+    panel.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) panel.hidePopover(); });
+  }
+</script>

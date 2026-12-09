@@ -1,0 +1,132 @@
+---
+// Direction D home preview (frames D_Home and D_HomeMobile). Not linked from the site; always noindex.
+// Not built as shown: the hero arrows and dots (the frame has one hero photo, so there is nothing to slide to)
+// and the "School video · to be filmed" play button (there is no video; the photo is shown without it).
+import DesignDLayout from '../../../layouts/DesignDLayout.astro';
+import DdIcon from '../../../components/design-d/DdIcon.astro';
+import DdPhoto from '../../../components/design-d/DdPhoto.astro';
+import { ddHome as c } from '../../../data/design-d';
+
+// The exam date is stored once as "20 March 2027"; the key dates list shows "20" over "Mar 2027".
+const [dDay, dMonth, dYear] = c.news.dates.items[0] && 'date' in c.news.dates.items[0] ? String(c.news.dates.items[0].date).split(' ') : ['', '', ''];
+const examBig = dDay;
+const examSmall = `${dMonth?.slice(0, 3)} ${dYear}`;
+---
+
+<DesignDLayout title={c.meta.title}>
+  <section class="dd-hero">
+    <div class="dd-ph"><DdPhoto name={c.hero.photo} alt={c.hero.alt} focus={c.hero.focus} sizes="100vw" widths={[640, 1000, 1400, 1800]} loading="eager" /></div>
+    <div class="dd-hero-shade"></div>
+    <div class="dd-wrap dd-hero-in">
+      <span class="dd-kick">{c.hero.kicker}</span>
+      <h1>{c.hero.title}</h1>
+      <p>{c.hero.text}</p>
+      <div class="dd-hero-cta">
+        <a class="dd-btn" href={c.hero.primary.href}>{c.hero.primary.label}</a>
+        <a class="dd-btn dd-o" href={c.hero.secondary.href}>{c.hero.secondary.label}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="dd-mist">
+    <div class="dd-wrap">
+      <div class="dd-center"><span class="dd-kick">{c.join.kicker}</span><h2 class="dd-h2">{c.join.heading}</h2></div>
+      <div class="dd-cards2">
+        {c.join.cards.map((j) => (
+          <a href={j.href} class="dd-ph dd-card-photo">
+            <DdPhoto name={j.photo} focus={j.focus} sizes="(max-width: 700px) 100vw, 610px" widths={[480, 828, 1200]} />
+            <span class="dd-card-shade"></span>
+            <span class="dd-card-body">
+              <span class="t"><i></i><b>{j.title}</b><span class="s">{j.text}</span></span>
+              <span class="dd-rnd"><DdIcon name="arrow" size={20} /></span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="dd-paths">
+      {c.paths.map((p) => (
+        <a href={p.href} class="dd-ph dd-path">
+          <DdPhoto name={p.photo} sizes="(max-width: 960px) 100vw, 480px" widths={[480, 828, 1200]} />
+          <span class="dd-path-shade"></span>
+          <span class="dd-path-body">
+            <span class="ic"><DdIcon name={p.icon} size={36} /></span>
+            <b>{p.title}</b>
+            <span class="s">{p.text}</span>
+            <span class="dd-rnd dd-gold"><DdIcon name="arrow" size={20} /></span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="dd-sec">
+    <div class="dd-wrap dd-welcome">
+      <div class="dd-ph"><DdPhoto name={c.welcome.photo} alt={c.welcome.alt} sizes="(max-width: 960px) 100vw, 640px" /></div>
+      <div>
+        <span class="dd-kick">{c.welcome.kicker}</span>
+        <h2 class="dd-h2">{c.welcome.heading}</h2>
+        <p>{c.welcome.text}</p>
+        <div class="dd-welcome-cta"><a class="dd-btn" href={c.welcome.button.href}>{c.welcome.button.label}</a><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dd-record">
+    <div class="dd-ph"><DdPhoto name={c.record.photo} sizes="100vw" widths={[828, 1280, 1672]} /></div>
+    <div class="dd-record-shade"></div>
+    <div class="dd-wrap">
+      <span class="dd-kick">{c.record.kicker}</span>
+      <h2 class="dd-h2">{c.record.heading}</h2>
+      <div class="dd-stats">
+        {c.record.stats.map((s) => (
+          <div><b>{s.value}</b><span class="l">{s.label}</span><span class="n">{s.note}</span></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="dd-mist" style="padding-top:var(--sec)">
+    <div class="dd-wrap">
+      <div class="dd-center"><span class="dd-kick">{c.news.kicker}</span><h2 class="dd-h2">{c.news.heading}</h2></div>
+      <div class="dd-newsgrid">
+        {c.news.cards.map((n) => (
+          <a href={n.href} class="dd-ncard">
+            <div class="dd-ph"><DdPhoto name={n.photo} sizes="(max-width: 700px) 100vw, 400px" widths={[480, 800]} /></div>
+            <div class="body"><span class="dd-kick">{n.kicker}</span><b>{n.title}</b></div>
+          </a>
+        ))}
+        <div class="dd-dates">
+          <div class="dd-dates-head"><DdIcon name="calendar" size={20} />{c.news.dates.title}</div>
+          <ul>
+            {c.news.dates.items.map((d, i) => (
+              <li>
+                <span class="d"><b>{'date' in d ? examBig : d.big}</b><span>{'date' in d ? examSmall : d.small}</span></span>
+                <span><b class="t">{d.title}</b><span class="s">{d.text}</span></span>
+              </li>
+            ))}
+          </ul>
+          <a class="dd-dates-link" href={c.news.dates.link.href}>{c.news.dates.link.label}</a>
+        </div>
+      </div>
+      <div class="dd-allnews"><i></i><a href={c.news.all.href}>{c.news.all.label}</a><i></i></div>
+    </div>
+  </section>
+
+  <section class="dd-sec dd-life">
+    <div class="dd-wrap dd-center"><span class="dd-kick">{c.life.kicker}</span><h2 class="dd-h2">{c.life.heading}</h2></div>
+    <div class="dd-lifegrid">
+      {c.life.photos.map((p) => (
+        <a href="/boarding/" class="dd-ph dd-life-item">
+          <DdPhoto name={p.photo} alt={p.caption} sizes="(max-width: 700px) 50vw, 480px" widths={[360, 600, 900]} />
+          <span class="dd-life-shade"></span>
+          <span class="c">{p.caption}</span>
+        </a>
+      ))}
+    </div>
+    <div class="dd-life-cta"><a class="dd-btn" href={c.life.button.href}>{c.life.button.label}</a></div>
+  </section>
+</DesignDLayout>
