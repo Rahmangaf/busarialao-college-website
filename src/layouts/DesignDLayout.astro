@@ -1,0 +1,32 @@
+---
+// Layout for the Direction D preview (/preview/design-d/*). Standalone: it does not use BaseLayout or the v1
+// shell, and all styles are scoped under .dd in src/styles/design-d/design-d.css, so no other page changes.
+// Always noindex. Fonts: Roboto Slab and Outfit, self-hosted (src/styles/design-d/fonts).
+import '../styles/design-d/design-d.css';
+import DdChrome from '../components/design-d/DdChrome.astro';
+import DdFooter from '../components/design-d/DdFooter.astro';
+
+interface Props { title: string; description?: string }
+const { title, description } = Astro.props;
+const current = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+    {description && <meta name="description" content={description} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+  </head>
+  <body class="dd-body" id="top">
+    <div class="dd">
+      <a class="dd-skip" href="#main">Skip to content</a>
+      <DdChrome current={current} />
+      <main id="main"><slot /></main>
+      <DdFooter />
+    </div>
+  </body>
+</html>

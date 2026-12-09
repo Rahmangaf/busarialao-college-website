@@ -1,0 +1,36 @@
+---
+// Direction D footer (charcoal, gold links) and the quick-reply chat. Address, phone and hours come from
+// site.json. Until the school supplies a WhatsApp number, the chat button and the quick replies go to the
+// Contact page. On phones only the round WhatsApp button shows.
+import { ddShell as s, ddContact as c } from '../../data/design-d';
+import DdIcon from './DdIcon.astro';
+const f = s.footer;
+---
+
+<footer class="dd-footer">
+  <div class="dd-wrap">
+    <div class="dd-foot-cols">
+      {f.columns.map((col) => (
+        <div>
+          <h4>{col.heading}</h4>
+          <ul>{col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </div>
+      ))}
+      <div class="dd-foot-brand">
+        <img src="/logo/logo-white.svg" alt={f.logoAlt} width="120" height="63" />
+        <p>{c.address.join(' ')}</p>
+        <p class="w">{c.phone} · {c.hours}</p>
+      </div>
+    </div>
+    <div class="dd-foot-bar">
+      <span>{f.copyright}</span>
+      <a href="#top">{f.toTop}</a>
+    </div>
+  </div>
+</footer>
+
+<div class="dd-chat">
+  <div class="dd-chat-card"><b>{s.chat.title}</b><span>{s.chat.text}</span></div>
+  {s.chat.replies.map((r) => <a class="dd-chat-reply" href={r.href}>{r.label}</a>)}
+  <a class="dd-chat-btn" href={s.chat.href} aria-label={s.chat.aria}><DdIcon name="chat" size={26} /></a>
+</div>
