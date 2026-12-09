@@ -1,0 +1,75 @@
+{
+  "meta": { "title": "Busarialao College — Direction C" },
+  "hero": {
+    "kicker": "Since {foundedYear} · Ilorin, Kwara State",
+    "title": "Nurturing scientific minds",
+    "text": "A science-focused day and boarding secondary school, JSS1 to SS3.",
+    "primary": { "label": "Apply for {session}", "href": "/preview/design-c/admissions/#how-to-apply" },
+    "secondary": { "label": "Book a tour →", "href": "/contact/?interest=tour" },
+    "photo": "students-walking",
+    "focus": "50% 30%",
+    "alt": "Students in uniform walking across the campus"
+  },
+  "badge": { "value": "95.5%", "lines": ["WASSCE pass", "Class of 2025"] },
+  "strip": {
+    "items": [
+      { "title": "Entrance exam", "text": "On campus, {examDate}. Maths, English, Basic Science, Social Studies.", "link": "Exam details →", "href": "/preview/design-c/admissions/" },
+      { "title": "Apply online", "text": "Buy the admission form and pay the {applicationFee} fee.", "link": "Start application →", "href": "/preview/design-c/admissions/#how-to-apply" },
+      { "title": "Visit the school", "text": "Tours Monday to Friday, 9am to 2pm.", "link": "Book a tour →", "href": "/contact/?interest=tour" }
+    ],
+    "photo": "exam-session",
+    "alt": "Students sitting a written exam"
+  },
+  "story": {
+    "label": "Our story",
+    "heading": "From Top Tutors to a college of science",
+    "text": "We began in 2003 as Top Tutors and became a college in {foundedYear} with nine pioneer learners. The idea has not changed: science should be taught in the laboratory, by teachers who expect the best of every student.",
+    "facts": [
+      { "value": "2003", "label": "Top Tutors began" },
+      { "value": "{foundedYear}", "label": "College founded" },
+      { "value": "9", "label": "Pioneer learners" }
+    ],
+    "button": { "label": "Read our story", "href": "/about/" },
+    "photo": "graduating-class",
+    "focus": "50% 20%",
+    "alt": "The graduating class on the school steps"
+  },
+  "tiles": [
+    { "label": "Day school", "title": "We teach", "text": "Classes Monday to Friday, from JSS1 to SS3, on one pure-science pathway.", "tone": "navy", "photo": "biology-lab", "focus": "50% 50%", "alt": "Biology practical", "href": "/boarding/" },
+    { "label": "Boarding", "title": "They belong", "text": "Students can board on campus and make the school a second home.", "tone": "gold", "photo": "dormitory-study", "focus": "35% 45%", "alt": "Dormitory", "href": "/boarding/" }
+  ],
+  "academics": {
+    "label": "Academics",
+    "heading": "Four laboratories, one standard",
+    "link": { "label": "All subjects →", "href": "/academics/" },
+    "labs": [
+      { "name": "Chemistry", "color": "#D9631E", "text": "Titrations, analysis and safe lab practice.", "more": "Explore →", "photo": "chemistry-lab", "alt": "Chemistry lab" },
+      { "name": "Physics", "color": "#1F63E0", "text": "Mechanics, electricity and optics practicals.", "solid": "#1F63E0" },
+      { "name": "Biology", "color": "#1E8A4C", "text": "Microscopy and life-science practicals.", "photo": "biology-lab-microscopy", "alt": "Biology lab" },
+      { "name": "ICT", "color": "#6B3FD1", "text": "Computing, coding and web design.", "photo": "computer-lab", "alt": "ICT lab" }
+    ]
+  },
+  "record": {
+    "photo": "exam-session",
+    "alt": "Students sitting a written exam",
+    "caption": { "title": "Examination performance", "link": "View results →", "href": "/results/" },
+    "label": "Our record",
+    "heading": "Proof, not promises",
+    "rows": [
+      { "value": "95.5%", "text": "WASSCE general percentage passed, Class of 2025" },
+      { "value": "90%", "text": "University admission, 2025 graduates" },
+      { "value": "{years}", "text": "Years of teaching science, since {foundedYear}" }
+    ],
+    "button": { "label": "See all results", "href": "/results/" }
+  },
+  "news": {
+    "label": "News & key dates",
+    "heading": "What’s happening",
+    "link": { "label": "Full calendar →", "href": "/news/" },
+    "feature": { "photo": "football", "alt": "Students playing football", "kicker": "News", "title": "Celebrating {years} years of teaching science in Ilorin", "link": "Read the story →", "href": "/20-years/" },
+    "cards": [
+      { "photo": "exam-session", "title": "Entrance exam", "date": "{examDate}", "place": "On campus", "link": "Read more →", "href": "/preview/design-c/admissions/" },
+      { "photo": "courtyard", "title": "Campus tours", "date": "Mon–Fri, 9am–2pm", "place": "Admissions office", "link": "Read more →", "href": "/contact/?interest=tour" }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "meta": { "title": "Admissions — Direction C" },
+  "hero": {
+    "crumb": { "home": "Home", "homeHref": "/preview/design-c/", "current": "Admissions" },
+    "title": "Admissions {session}",
+    "text": "Form, entrance exam, interview. The entrance exam is on {examDate}.",
+    "photo": "exam-session",
+    "alt": "Students sitting a written exam"
+  },
+  "badge": { "value": "95.5%", "lines": ["WASSCE pass", "Class of 2025"] },
+  "facts": {
+    "items": [
+      { "label": "Entrance exam", "value": "{examDate}" },
+      { "label": "Form fee", "value": "{applicationFee}" },
+      { "label": "Campus tours", "value": "Mon–Fri, 9am–2pm" }
+    ],
+    "button": { "label": "Apply now", "href": "#how-to-apply" }
+  },
+  "how": {
+    "label": "How to apply",
+    "heading": "Three steps to your offer",
+    "text": "Pupils join at JSS1 and follow one pure-science pathway to SS3, as day students or boarders.",
+    "photo": "chemistry-lab",
+    "alt": "Students in the chemistry lab",
+    "steps": [
+      { "n": "01", "title": "Buy the form", "text": "Get the admission form online or at the school and pay the {applicationFee} fee." },
+      { "n": "02", "title": "Sit the entrance exam", "text": "On campus, {examDate}. Maths, English, Basic Science, Social Studies." },
+      { "n": "03", "title": "Interview and offer", "text": "After a short interview, the admission list is published." }
+    ]
+  },
+  "join": {
+    "label": "Choose how to join",
+    "cards": [
+      { "title": "Day school", "text": "Classes Monday to Friday.", "link": "Find out more →", "photo": "students-walking", "focus": "50% 30%", "href": "/boarding/" },
+      { "title": "Boarding", "text": "Students can board on campus.", "link": "Find out more →", "photo": "dormitory-study", "focus": "35% 45%", "href": "/boarding/" }
+    ]
+  },
+  "quick": {
+    "title": "Quick links",
+    "links": [
+      { "label": "Fees & payment", "href": "/fees/" },
+      { "label": "Term dates", "href": "/news/" },
+      { "label": "Boarding", "href": "/boarding/" },
+      { "label": "Scholarships", "href": "/admissions/#scholarships" },
+      { "label": "Student portal", "href": "/portals/" },
+      { "label": "Contact admissions", "href": "/contact/" }
+    ]
+  }
+}
