@@ -1,0 +1,74 @@
+{
+  "strip": {
+    "text": "Admissions open for {session} · Entrance exam {examDate}",
+    "textShort": "Admissions open · {session}",
+    "shortLink": { "label": "Apply →", "href": "/preview/design-b/admissions/#how-it-works" },
+    "links": [
+      { "icon": "phone", "label": "+234 706 928 5276", "href": "tel:+2347069285276" },
+      { "icon": "whatsapp", "label": "WhatsApp", "href": "/contact/" },
+      { "icon": "user", "label": "Student portal", "href": "/portals/" },
+      { "icon": "wallet", "label": "Pay fees", "href": "/fees/" }
+    ]
+  },
+  "header": {
+    "logoAlt": "Busarialao College",
+    "home": "/preview/design-b/",
+    "nav": [
+      { "label": "About", "href": "/about/" },
+      { "label": "Academics", "href": "/academics/" },
+      { "label": "Admissions", "href": "/preview/design-b/admissions/" },
+      { "label": "Boarding & Life", "href": "/boarding/" },
+      { "label": "News & Calendar", "href": "/news/" },
+      { "label": "Contact", "href": "/contact/" }
+    ],
+    "apply": { "label": "Apply Now", "href": "/preview/design-b/admissions/#how-it-works" },
+    "applyShort": "Apply",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "menuTitle": "Menu"
+  },
+  "audience": {
+    "label": "I am",
+    "ariaLabel": "I am a",
+    "links": [
+      { "label": "Parents", "href": "/preview/design-b/admissions/" },
+      { "label": "Prospective students", "href": "/preview/design-b/admissions/" },
+      { "label": "Current students", "href": "/portals/" },
+      { "label": "Alumni", "href": "/about/" }
+    ]
+  },
+  "footer": {
+    "logoAlt": "Busarialao College",
+    "blurb": "A science-focused day and boarding school in Ilorin, nurturing scientific minds since {foundedYear}.",
+    "school": {
+      "heading": "School",
+      "links": [
+        { "label": "About us", "href": "/about/" },
+        { "label": "Academics", "href": "/academics/" },
+        { "label": "Boarding & Life", "href": "/boarding/" },
+        { "label": "Results", "href": "/results/" },
+        { "label": "Celebrating 20 Years", "href": "/20-years/" }
+      ]
+    },
+    "admissions": {
+      "heading": "Admissions",
+      "links": [
+        { "label": "How to apply", "href": "/preview/design-b/admissions/#how-it-works" },
+        { "label": "Fees & Payment", "href": "/fees/" },
+        { "label": "Scholarships", "href": "/admissions/#scholarships" },
+        { "label": "Term dates", "href": "/news/" },
+        { "label": "Book a tour", "href": "/contact/?interest=tour" }
+      ]
+    },
+    "findUs": { "heading": "Find us", "directionsLabel": "Get directions ↗" },
+    "contact": { "heading": "Contact", "whatsappLabel": "WhatsApp us", "whatsappHref": "/contact/" },
+    "legal": {
+      "copyright": "© {year} Busarialao College",
+      "privacyLabel": "Privacy",
+      "privacyHref": "/privacy/",
+      "credit": "Illustrations by Storyset",
+      "creditHref": "https://storyset.com",
+      "toTop": "Back to top ↑"
+    }
+  }
+}

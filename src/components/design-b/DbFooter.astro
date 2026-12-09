@@ -1,0 +1,41 @@
+---
+// Direction B footer: navy, logo and blurb, then School, Admissions, Find us and Contact (Find us and
+// Contact come first on phones). Address, phone, email and hours come from site.json.
+import { dbShell, dbContact as c } from '../../data/design-b';
+const f = dbShell.footer;
+---
+
+<footer class="db-footer">
+  <div class="db-wrap">
+    <div class="db-foot-top">
+      <img src="/logo/logo-white.svg" alt={f.logoAlt} width="140" height="73" />
+      <p>{f.blurb}</p>
+    </div>
+    <div class="db-foot-cols">
+      <div class="db-foot-school">
+        <h4>{f.school.heading}</h4>
+        <ul>{f.school.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </div>
+      <div class="db-foot-adm">
+        <h4>{f.admissions.heading}</h4>
+        <ul>{f.admissions.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </div>
+      <div class="db-foot-find">
+        <h4>{f.findUs.heading}</h4>
+        <address>{c.address.map((line, i) => (<>{i > 0 && <br />}{line}</>))}</address>
+        <a class="db-foot-dir" href={c.directionsHref} target="_blank" rel="noopener">{f.findUs.directionsLabel}</a>
+        <span class="db-pill">{c.hours}</span>
+      </div>
+      <div class="db-foot-contact">
+        <h4>{f.contact.heading}</h4>
+        <a href={c.phoneHref}>{c.phone}</a>
+        <a href={c.emailHref}>{c.email}</a>
+        <a href={f.contact.whatsappHref}>{f.contact.whatsappLabel}</a>
+      </div>
+    </div>
+    <div class="db-foot-bar">
+      <span>{f.legal.copyright} · <a href={f.legal.privacyHref}>{f.legal.privacyLabel}</a> · <a href={f.legal.creditHref} target="_blank" rel="noopener">{f.legal.credit}</a></span>
+      <a class="db-totop" href="#top">{f.legal.toTop}</a>
+    </div>
+  </div>
+</footer>
