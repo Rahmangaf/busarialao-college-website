@@ -1,0 +1,72 @@
+---
+// Direction C admissions preview (frames C_Admissions and C_AdmissionsMobile). Not linked from the site; noindex.
+import DesignCLayout from '../../../layouts/DesignCLayout.astro';
+import DcPhoto from '../../../components/design-c/DcPhoto.astro';
+import { dcAdmissions as c } from '../../../data/design-c';
+---
+
+<DesignCLayout title={c.meta.title}>
+  <section class="dc-pagehero">
+    <div class="dc-ph"><DcPhoto name={c.hero.photo} alt={c.hero.alt} sizes="100vw" widths={[640, 1000, 1400, 1800]} loading="eager" /></div>
+    <div class="dc-pagehero-shade"></div>
+    <div class="dc-wrap" style="position:relative;height:100%">
+      <div class="dc-pagehero-in">
+        <span class="dc-crumb"><a href={c.hero.crumb.homeHref}>{c.hero.crumb.home}</a> <span aria-hidden="true">/</span> <span aria-current="page">{c.hero.crumb.current}</span></span>
+        <h1>{c.hero.title}</h1>
+        <p>{c.hero.text}</p>
+      </div>
+      <div class="dc-badge-abs">
+        <div class="dc-badge"><div><b>{c.badge.value}</b><span>{c.badge.lines[0]}<br />{c.badge.lines[1]}</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dc-factsbar-wrap">
+    <div class="dc-wrap">
+      <div class="dc-factsbar">
+        {c.facts.items.map((f) => <div class="f"><span>{f.label}</span><b>{f.value}</b></div>)}
+        <div class="a"><a class="dc-btn dc-g" href={c.facts.button.href}>{c.facts.button.label}</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dc-sec" id="how-to-apply">
+    <div class="dc-wrap dc-how">
+      <div>
+        <span class="dc-lab">{c.how.label}</span>
+        <h2 class="dc-h2">{c.how.heading}</h2>
+        <p class="dc-how-lead">{c.how.text}</p>
+        <div class="dc-ph dc-curve"><DcPhoto name={c.how.photo} alt={c.how.alt} sizes="(max-width: 960px) 100vw, 540px" /></div>
+      </div>
+      <ol class="dc-steps">
+        {c.how.steps.map((s) => (
+          <li><b>{s.n}</b><div><h3>{s.title}</h3><p>{s.text}</p></div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="dc-sec">
+    <div class="dc-wrap">
+      <span class="dc-lab">{c.join.label}</span>
+      <div class="dc-join">
+        {c.join.cards.map((j) => (
+          <a href={j.href} class="dc-ph">
+            <DcPhoto name={j.photo} focus={j.focus} sizes="(max-width: 700px) 100vw, 580px" widths={[480, 828, 1200]} />
+            <span class="shade"></span>
+            <span class="body"><b>{j.title}</b><span>{j.text}</span><span class="dc-more">{j.link}</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="dc-sec">
+    <div class="dc-wrap dc-quick">
+      <h2>{c.quick.title}</h2>
+      <div class="dc-quick-links">
+        {c.quick.links.map((l) => <a href={l.href}>{l.label}<span aria-hidden="true">→</span></a>)}
+      </div>
+    </div>
+  </section>
+</DesignCLayout>
