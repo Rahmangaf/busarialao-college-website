@@ -1,0 +1,71 @@
+{
+  "header": {
+    "logoAlt": "Busarialao College",
+    "home": "/preview/design-d/",
+    "contact": [
+      { "icon": "phone", "label": "Call us", "value": "+234 706 928 5276", "href": "tel:+2347069285276" },
+      { "icon": "doc", "label": "Email", "value": "busarialaocollege2006@gmail.com", "href": "mailto:busarialaocollege2006@gmail.com" },
+      { "icon": "calendar", "label": "Office hours", "value": "Open Mon–Sat" }
+    ],
+    "portal": { "label": "Student portal", "href": "/portals/" },
+    "nav": [
+      { "label": "Home", "href": "/preview/design-d/" },
+      { "label": "About", "href": "/about/" },
+      { "label": "Academics", "href": "/academics/" },
+      { "label": "Admissions", "href": "/preview/design-d/admissions/" },
+      { "label": "Boarding", "href": "/boarding/" },
+      { "label": "News", "href": "/news/" },
+      { "label": "Contact", "href": "/contact/" }
+    ],
+    "apply": { "label": "Apply now", "href": "/preview/design-d/admissions/#how-to-apply" },
+    "callAria": "Call the school",
+    "callHref": "tel:+2347069285276",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "menuTitle": "Menu"
+  },
+  "chat": {
+    "title": "Hello! How can we help?",
+    "text": "The admissions office replies on WhatsApp.",
+    "replies": [
+      { "label": "I want to book a tour", "href": "/contact/?interest=tour" },
+      { "label": "Ask about admissions", "href": "/preview/design-d/admissions/" }
+    ],
+    "aria": "Chat with admissions on WhatsApp",
+    "href": "/contact/"
+  },
+  "footer": {
+    "logoAlt": "Busarialao College",
+    "columns": [
+      {
+        "heading": "About us",
+        "links": [
+          { "label": "Our story", "href": "/about/" },
+          { "label": "Results", "href": "/results/" },
+          { "label": "News", "href": "/news/" },
+          { "label": "Celebrating 20 Years", "href": "/20-years/" }
+        ]
+      },
+      {
+        "heading": "Our school",
+        "links": [
+          { "label": "Academics", "href": "/academics/" },
+          { "label": "Laboratories", "href": "/academics/" },
+          { "label": "Day school", "href": "/boarding/" },
+          { "label": "Boarding", "href": "/boarding/" }
+        ]
+      },
+      {
+        "heading": "Admissions",
+        "links": [
+          { "label": "How to apply", "href": "/preview/design-d/admissions/#how-to-apply" },
+          { "label": "Fees & payment", "href": "/fees/" },
+          { "label": "Entrance exam", "href": "/admissions/#entrance-exam" },
+          { "label": "Book a tour", "href": "/contact/?interest=tour" }
+        ]
+      }
+    ],
+    "copyright": "© {year} Busarialao College",
+    "toTop": "Back to top ↑"
+  }
+}
