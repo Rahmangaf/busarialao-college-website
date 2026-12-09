@@ -1,0 +1,56 @@
+---
+// Direction C closing block: the gold "Visit us" band that overlaps the top of the night footer, then the
+// footer itself (logo and blurb, School, Admissions, Find us), and the floating WhatsApp chat button.
+// Address, phone, email and hours come from site.json; until the school supplies a WhatsApp number the chat
+// button goes to the Contact page.
+import { dcShell as s, dcContact as c } from '../../data/design-c';
+import DcIcon from './DcIcon.astro';
+const f = s.footer;
+---
+
+<div class="dc-ctawrap">
+  <div class="dc-wrap dc-cta-pos">
+    <div class="dc-cta">
+      <div>
+        <span class="k">{s.visitBand.kicker}</span>
+        <h2>{s.visitBand.heading}</h2>
+      </div>
+      <a class="dc-btn" href={s.visitBand.button.href}>{s.visitBand.button.label}</a>
+    </div>
+  </div>
+
+  <footer class="dc-footer">
+    <div class="dc-wrap">
+      <div class="dc-foot-cols">
+        <div class="dc-foot-brand">
+          <img src="/logo/logo-white.svg" alt={f.logoAlt} width="130" height="68" />
+          <p>{f.blurb}</p>
+        </div>
+        <div>
+          <h4>{f.school.heading}</h4>
+          <ul>{f.school.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </div>
+        <div>
+          <h4>{f.admissions.heading}</h4>
+          <ul>{f.admissions.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </div>
+        <div class="dc-foot-find">
+          <h4>{f.findUs.heading}</h4>
+          <address>{c.address.map((line, i) => (<>{i > 0 && <br />}{line}</>))}</address>
+          <a href={c.phoneHref}>{c.phone}</a>
+          <a href={c.emailHref}>{c.email}</a>
+          <p class="hrs">{c.hours}</p>
+        </div>
+      </div>
+      <div class="dc-foot-bar">
+        <span>{f.copyright}</span>
+        <a href="#top">{f.toTop}</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<a class="dc-chat" href={s.whatsapp.href} aria-label={s.whatsapp.aria}>
+  <span class="t" aria-hidden="true">{s.whatsapp.label}</span>
+  <span class="i"><DcIcon name="chat" size={26} /></span>
+</a>

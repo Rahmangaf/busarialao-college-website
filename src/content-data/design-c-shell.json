@@ -1,0 +1,67 @@
+{
+  "strip": {
+    "phone": "+234 706 928 5276",
+    "phoneHref": "tel:+2347069285276",
+    "email": "busarialaocollege2006@gmail.com",
+    "emailHref": "mailto:busarialaocollege2006@gmail.com",
+    "hours": "Open Mon–Sat",
+    "links": [
+      { "label": "Student portal", "href": "/portals/" },
+      { "label": "Pay fees", "href": "/fees/" }
+    ]
+  },
+  "header": {
+    "logoAlt": "Busarialao College",
+    "home": "/preview/design-c/",
+    "nav": [
+      { "label": "About", "href": "/about/" },
+      { "label": "Academics", "href": "/academics/" },
+      { "label": "Admissions", "href": "/preview/design-c/admissions/" },
+      { "label": "Boarding", "href": "/boarding/" },
+      { "label": "News", "href": "/news/" },
+      { "label": "Contact", "href": "/contact/" }
+    ],
+    "apply": { "label": "Apply now", "href": "/preview/design-c/admissions/#how-to-apply" },
+    "applyShort": "Apply",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "menuTitle": "Menu"
+  },
+  "whatsapp": {
+    "label": "Questions? Chat with admissions",
+    "aria": "Chat with the admissions office on WhatsApp",
+    "href": "/contact/"
+  },
+  "visitBand": {
+    "kicker": "Visit us",
+    "heading": "Tours run Monday to Friday, 9am to 2pm",
+    "button": { "label": "Book a tour", "href": "/contact/?interest=tour" }
+  },
+  "footer": {
+    "logoAlt": "Busarialao College",
+    "blurb": "A science-focused day and boarding secondary school in Ilorin, nurturing scientific minds since {foundedYear}.",
+    "school": {
+      "heading": "School",
+      "links": [
+        { "label": "About us", "href": "/about/" },
+        { "label": "Academics", "href": "/academics/" },
+        { "label": "Boarding", "href": "/boarding/" },
+        { "label": "Results", "href": "/results/" },
+        { "label": "News", "href": "/news/" }
+      ]
+    },
+    "admissions": {
+      "heading": "Admissions",
+      "links": [
+        { "label": "How to apply", "href": "/preview/design-c/admissions/#how-to-apply" },
+        { "label": "Fees & payment", "href": "/fees/" },
+        { "label": "Entrance exam", "href": "/admissions/#entrance-exam" },
+        { "label": "Book a tour", "href": "/contact/?interest=tour" },
+        { "label": "Student portal", "href": "/portals/" }
+      ]
+    },
+    "findUs": { "heading": "Find us" },
+    "copyright": "© {year} Busarialao College",
+    "toTop": "Back to top ↑"
+  }
+}
