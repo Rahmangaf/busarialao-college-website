@@ -1,0 +1,59 @@
+---
+// Direction C top of page: the night contact strip and the navy header with the gold Apply button.
+// Below 1100px the strip is phone + hours and the header is logo + Apply + a menu button (a native popover
+// panel: Escape closes it and focus returns to the button).
+// The frames show chevrons on About, Academics and Admissions for dropdown menus that are not designed, so
+// they are left out.
+import { dcShell as s, dcContact as c } from '../../data/design-c';
+import DcIcon from './DcIcon.astro';
+
+interface Props { current?: string }
+const { current = '' } = Astro.props;
+const here = (href: string) => (href.split('#')[0].split('?')[0] === current ? 'page' : undefined);
+---
+
+<div class="dc-strip">
+  <div class="dc-wrap dc-strip-in">
+    <a href={s.strip.phoneHref}><DcIcon name="phone" size={16} />{s.strip.phone}</a>
+    <span class="dc-strip-dash" aria-hidden="true">—</span>
+    <a class="dc-strip-mail" href={s.strip.emailHref}>{s.strip.email}</a>
+    <span class="dc-strip-hours">{c.hours}</span>
+    <div class="dc-strip-links">
+      {s.strip.links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </div>
+  </div>
+</div>
+
+<header class="dc-header">
+  <div class="dc-wrap dc-header-in">
+    <a class="dc-logo" href={s.header.home}><img src="/logo/logo-white.svg" alt={s.header.logoAlt} width="89" height="46" /></a>
+    <nav class="dc-nav" aria-label="Main">
+      {s.header.nav.map((l) => <a href={l.href} aria-current={here(l.href)}>{l.label}</a>)}
+    </nav>
+    <a class="dc-btn dc-g dc-apply" href={s.header.apply.href}><span class="dc-apply-long">{s.header.apply.label}</span><span class="dc-apply-short">{s.header.applyShort}</span></a>
+    <button type="button" class="dc-menu-btn" popovertarget="dc-panel" aria-label={s.header.menuOpen} aria-controls="dc-panel" aria-expanded="false">
+      <DcIcon name="menu" />
+    </button>
+  </div>
+  <div id="dc-panel" class="dc-panel" popover aria-label={s.header.menuTitle}>
+    <div class="dc-panel-top">
+      <a class="dc-logo" href={s.header.home}><img src="/logo/logo-white.svg" alt={s.header.logoAlt} width="89" height="46" /></a>
+      <button type="button" class="dc-menu-btn" popovertarget="dc-panel" popovertargetaction="hide" aria-label={s.header.menuClose} autofocus>
+        <DcIcon name="close" />
+      </button>
+    </div>
+    <nav aria-label="Main menu">
+      {s.header.nav.map((l) => <a href={l.href} aria-current={here(l.href)}>{l.label}</a>)}
+    </nav>
+    <a class="dc-btn dc-g" href={s.header.apply.href}>{s.header.apply.label}</a>
+  </div>
+</header>
+
+<script>
+  const panel = document.getElementById('dc-panel');
+  const opener = document.querySelector<HTMLButtonElement>('.dc-menu-btn[aria-controls="dc-panel"]');
+  if (panel && opener) {
+    panel.addEventListener('toggle', (e) => opener.setAttribute('aria-expanded', String((e as ToggleEvent).newState === 'open')));
+    panel.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) panel.hidePopover(); });
+  }
+</script>
