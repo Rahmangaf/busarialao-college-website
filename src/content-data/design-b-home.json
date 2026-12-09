@@ -1,0 +1,86 @@
+{
+  "meta": { "title": "Busarialao College — Direction B" },
+  "hero": {
+    "kicker": "Since {foundedYear} · Ilorin",
+    "title": "Nurturing scientific minds, inspiring the future",
+    "text": "A science-focused day and boarding secondary school, JSS1 to SS3.",
+    "primary": { "label": "Apply for {session}", "href": "/preview/design-b/admissions/#how-it-works" },
+    "secondary": { "label": "Book a campus tour →", "href": "#visit" },
+    "photo": "hero-chemistry-experiment",
+    "focus": "60% 35%",
+    "focusMobile": "62% 30%",
+    "alt": "Students running a titration in the chemistry lab"
+  },
+  "routes": [
+    { "icon": "doc", "title": "How to apply", "text": "Form, exam, interview", "href": "/preview/design-b/admissions/#how-it-works" },
+    { "icon": "wallet", "title": "Fees & payment", "text": "{applicationFee} form fee", "href": "/fees/" },
+    { "icon": "calendar", "title": "Entrance exam", "text": "{examDate}", "href": "/preview/design-b/admissions/" },
+    { "icon": "pin", "title": "Book a tour", "text": "Mon–Fri, 9am–2pm", "href": "#visit" }
+  ],
+  "who": {
+    "kicker": "Who we are",
+    "heading": "From a tutorial centre to the science college Ilorin builds its future on.",
+    "text": "We began in 2003 as Top Tutors and became a college in {foundedYear} with nine pioneer learners and one idea: that science should come alive. Today: laboratories, small classes, and staff who expect the best of every student.",
+    "linkLabel": "Read our story →",
+    "linkHref": "/about/",
+    "photo": "graduating-class",
+    "focus": "50% 20%",
+    "alt": "The graduating class on the school steps"
+  },
+  "academics": {
+    "kicker": "Academics",
+    "heading": "Four laboratories, one standard",
+    "linkLabel": "Explore academics →",
+    "linkHref": "/academics/",
+    "labs": [
+      { "name": "Chemistry", "color": "#D9631E", "text": "Titrations, analysis and safe lab practice.", "photo": "chemistry-lab", "alt": "Chemistry lab" },
+      { "name": "Physics", "color": "#1F63E0", "text": "Mechanics, electricity and optics practicals.", "tile": "Physics" },
+      { "name": "Biology", "color": "#1E8A4C", "text": "Microscopy and life-science practicals.", "photo": "biology-lab-microscopy", "alt": "Biology lab" },
+      { "name": "ICT", "color": "#6B3FD1", "text": "Computing, coding and web design.", "photo": "computer-lab", "alt": "ICT lab" }
+    ]
+  },
+  "record": {
+    "kicker": "Our record",
+    "heading": "Proof, not promises",
+    "stats": [
+      { "value": "95.5%", "text": "WASSCE general percentage passed, Class of 2025" },
+      { "value": "90%", "text": "University admission, 2025 graduates" },
+      { "value": "{years}", "text": "Years of teaching science, since {foundedYear}" }
+    ],
+    "linkLabel": "See all results →",
+    "linkHref": "/results/"
+  },
+  "news": {
+    "kicker": "News",
+    "heading": "Latest",
+    "items": [
+      { "label": "{years} years", "title": "Celebrating 20 Years", "text": "{yearsInWords} years of teaching science in Ilorin.", "href": "/20-years/" },
+      { "label": "May 2025", "title": "First position, SBIO Mathematics Quiz Competition", "href": "/news/" },
+      { "label": "Feb 2022", "title": "First position, Maths Wizard Educational Consult, senior category", "href": "/news/" }
+    ],
+    "linkLabel": "All news →",
+    "linkHref": "/news/"
+  },
+  "dates": {
+    "kicker": "Key dates",
+    "heading": "Coming up",
+    "cards": [
+      { "chip": "{examDate}", "title": "Entrance exam", "text": "On campus. Maths, English, Basic Science, Social Studies.", "photo": "exam-session", "href": "/preview/design-b/admissions/" },
+      { "chip": "Mon–Fri", "title": "Campus tours", "text": "9am to 2pm. Book a time with the admissions office.", "photo": "courtyard", "href": "#visit" }
+    ],
+    "linkLabel": "Full calendar →",
+    "linkHref": "/news/"
+  },
+  "tiles": [
+    { "kicker": "Day school", "title": "Classes Monday to Friday", "text": "Join as a day student from JSS1.", "photo": "students-walking", "focus": "50% 30%", "href": "/boarding/" },
+    { "kicker": "Boarding", "title": "A second home on campus", "text": "Students can board on campus.", "photo": "dormitory-study", "focus": "35% 45%", "href": "/boarding/" }
+  ],
+  "visit": {
+    "kicker": "Visit us",
+    "heading": "Come and see Busarialao for yourself",
+    "text": "Tours run Monday to Friday, 9am to 2pm. Leave your number and the admissions office will call to book a time.",
+    "photo": "courtyard",
+    "form": { "label": "Phone number", "placeholder": "Your phone number", "button": "Book a tour" },
+    "alt": { "label": "or ask on WhatsApp →", "href": "/contact/" }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "meta": { "title": "Admissions — Direction B" },
+  "breadcrumb": { "home": "Home", "homeHref": "/preview/design-b/", "current": "Admissions" },
+  "hero": {
+    "kicker": "Admissions {session}",
+    "title": "Three steps to your offer",
+    "photo": "exam-session",
+    "focus": "50% 40%",
+    "alt": "Students sitting a written exam"
+  },
+  "intro": {
+    "heading": "Admissions are open for {session}. The entrance exam is on {examDate}.",
+    "text": "Pupils join at JSS1 and follow one pure-science pathway to SS3, as day students or boarders. Choose where you want to start below.",
+    "box": {
+      "title": "Ready to start?",
+      "primary": { "label": "Apply for {session}", "href": "#how-it-works" },
+      "secondary": { "label": "Book a campus tour first →", "href": "#visit" }
+    }
+  },
+  "tiles": [
+    { "icon": "doc", "label": "How to apply", "href": "#how-it-works" },
+    { "icon": "wallet", "label": "Fees & payment", "href": "/fees/" },
+    { "icon": "calendar", "label": "Entrance exam", "href": "#how-it-works" },
+    { "icon": "cap", "label": "Scholarships", "href": "/admissions/#scholarships" },
+    { "icon": "user", "label": "Day school & boarding", "href": "/boarding/" },
+    { "icon": "pin", "label": "Book a tour", "href": "#visit" }
+  ],
+  "steps": {
+    "kicker": "How it works",
+    "heading": "Form, exam, interview",
+    "items": [
+      { "title": "Apply", "text": "Buy the form online or at the school and pay the {applicationFee} fee." },
+      { "title": "Sit the entrance exam", "text": "On campus, {examDate}. Maths, English, Basic Science, Social Studies." },
+      { "title": "Receive your offer", "text": "After a short interview, the admission list is published." }
+    ]
+  },
+  "quick": {
+    "title": "Quick links",
+    "links": [
+      { "label": "Fees and funding", "href": "/fees/" },
+      { "label": "Term dates", "href": "/news/" },
+      { "label": "Boarding", "href": "/boarding/" },
+      { "label": "Scholarships", "href": "/admissions/#scholarships" },
+      { "label": "Contact the admissions office", "href": "/contact/" },
+      { "label": "Student portal", "href": "/portals/" }
+    ]
+  },
+  "visit": {
+    "kicker": "Visit us",
+    "heading": "Come and see Busarialao for yourself",
+    "text": "Tours run Monday to Friday, 9am to 2pm. Leave your number and the admissions office will call to book a time.",
+    "photo": "courtyard",
+    "form": { "label": "Phone number", "placeholder": "Your phone number", "button": "Book a tour" },
+    "alt": { "label": "or ask on WhatsApp →", "href": "/contact/" }
+  }
+}
