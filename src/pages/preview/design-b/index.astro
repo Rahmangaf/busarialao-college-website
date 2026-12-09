@@ -1,0 +1,140 @@
+---
+// Direction B home preview (frames B_Home and B_HomeMobile). Not linked from the site; always noindex.
+import DesignBLayout from '../../../layouts/DesignBLayout.astro';
+import DbIcon from '../../../components/design-b/DbIcon.astro';
+import DbPhoto from '../../../components/design-b/DbPhoto.astro';
+import DbVisit from '../../../components/design-b/DbVisit.astro';
+import { dbHome as c } from '../../../data/design-b';
+---
+
+<DesignBLayout title={c.meta.title}>
+  <section class="db-hero">
+    <div class="db-ph"><DbPhoto name={c.hero.photo} alt={c.hero.alt} focus={c.hero.focus} focusMobile={c.hero.focusMobile} sizes="100vw" widths={[640, 1000, 1400, 1800]} loading="eager" /></div>
+    <div class="db-hero-shade"></div>
+    <div class="db-wrap db-hero-pos">
+      <div class="db-hero-box">
+        <span class="db-kick db-gold">{c.hero.kicker}</span>
+        <h1>{c.hero.title}</h1>
+        <p>{c.hero.text}</p>
+        <div class="db-hero-cta">
+          <a class="db-btn db-w" href={c.hero.primary.href}>{c.hero.primary.label} <DbIcon name="arrow" size={20} /></a>
+          <a class="db-lnk" href={c.hero.secondary.href}>{c.hero.secondary.label}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="db-routes-wrap">
+    <div class="db-wrap">
+      <div class="db-routes">
+        {c.routes.map((r) => (
+          <a href={r.href}>
+            <span class="db-route-icon"><DbIcon name={r.icon} /></span>
+            <span class="t"><b>{r.title}</b><span>{r.text}</span></span>
+            <span class="db-route-arrow"><DbIcon name="arrow" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="db-sec">
+    <div class="db-wrap db-who">
+      <div>
+        <span class="db-kick">{c.who.kicker}</span>
+        <h2 class="db-h2" style="margin-top:14px">{c.who.heading}</h2>
+        <p>{c.who.text}</p>
+        <a class="db-lnk" href={c.who.linkHref}>{c.who.linkLabel}</a>
+      </div>
+      <div class="db-ph"><DbPhoto name={c.who.photo} alt={c.who.alt} focus={c.who.focus} sizes="(max-width: 960px) 100vw, 570px" /></div>
+    </div>
+  </section>
+
+  <section class="db-sec">
+    <div class="db-wrap">
+      <div class="db-sechead">
+        <div><span class="db-kick">{c.academics.kicker}</span><h2 class="db-h2">{c.academics.heading}</h2></div>
+        <a class="db-lnk" href={c.academics.linkHref}>{c.academics.linkLabel}</a>
+      </div>
+      <div class="db-labs">
+        {c.academics.labs.map((lab) => (
+          <a href={c.academics.linkHref} class="db-card db-lab">
+            {'photo' in lab && lab.photo ? (
+              <div class="db-ph"><DbPhoto name={lab.photo} alt={'alt' in lab ? lab.alt : ''} sizes="(max-width: 1100px) 50vw, 280px" widths={[360, 600, 900]} /></div>
+            ) : (
+              <div class="db-lab-tile" style={`background:${lab.color}14;color:${lab.color}`}>{'tile' in lab ? lab.tile : lab.name}</div>
+            )}
+            <div class="db-lab-body">
+              <span class="db-tag"><i style={`background:${lab.color}`}></i>{lab.name}</span>
+              <p>{lab.text}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="db-record">
+    <span class="db-ring" aria-hidden="true"></span>
+    <div class="db-wrap">
+      <span class="db-kick db-gold">{c.record.kicker}</span>
+      <h2 class="db-h2">{c.record.heading}</h2>
+      <div class="db-stats">
+        {c.record.stats.map((s) => <div><b>{s.value}</b><p>{s.text}</p></div>)}
+      </div>
+      <a class="db-lnk" href={c.record.linkHref}>{c.record.linkLabel}</a>
+    </div>
+  </section>
+
+  <section class="db-sec">
+    <div class="db-wrap db-newsdates">
+      <div class="db-news">
+        <span class="db-kick">{c.news.kicker}</span>
+        <h2 class="db-h2">{c.news.heading}</h2>
+        {c.news.items.map((n) => (
+          <a class="db-news-item" href={n.href}>
+            <span>{n.label}</span>
+            <b>{n.title}</b>
+            {'text' in n && n.text && <p>{n.text}</p>}
+          </a>
+        ))}
+        <a class="db-lnk" href={c.news.linkHref}>{c.news.linkLabel}</a>
+      </div>
+      <div class="db-datesblock">
+        <span class="db-kick">{c.dates.kicker}</span>
+        <h2 class="db-h2">{c.dates.heading}</h2>
+        <div class="db-dates">
+          {c.dates.cards.map((d) => (
+            <a href={d.href} class="db-card">
+              <div class="db-ph"><DbPhoto name={d.photo} sizes="(max-width: 700px) 100vw, 400px" widths={[480, 800]} /></div>
+              <div class="db-body">
+                <span class="db-chip">{d.chip}</span>
+                <b>{d.title}</b>
+                <p>{d.text}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+        <a class="db-lnk" href={c.dates.linkHref}>{c.dates.linkLabel}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="db-sec">
+    <div class="db-wrap db-tiles">
+      {c.tiles.map((t) => (
+        <a href={t.href} class="db-ph db-tile">
+          <DbPhoto name={t.photo} focus={t.focus} sizes="(max-width: 700px) 100vw, 590px" widths={[480, 828, 1200]} />
+          <span class="db-tile-shade"></span>
+          <span class="db-tile-text">
+            <span class="db-kick db-gold">{t.kicker}</span>
+            <b>{t.title}</b>
+            <span>{t.text}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <DbVisit kicker={c.visit.kicker} heading={c.visit.heading} text={c.visit.text} photo={c.visit.photo} form={c.visit.form} alt={c.visit.alt} />
+</DesignBLayout>
