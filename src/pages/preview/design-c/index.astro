@@ -1,0 +1,134 @@
+---
+// Direction C home preview (frames C_Home and C_HomeMobile). Not linked from the site; always noindex.
+import DesignCLayout from '../../../layouts/DesignCLayout.astro';
+import DcIcon from '../../../components/design-c/DcIcon.astro';
+import DcPhoto from '../../../components/design-c/DcPhoto.astro';
+import { dcHome as c } from '../../../data/design-c';
+
+const [dayTile, boardTile] = c.tiles;
+---
+
+<DesignCLayout title={c.meta.title}>
+  <section class="dc-hero">
+    <div class="dc-ph"><DcPhoto name={c.hero.photo} alt={c.hero.alt} focus={c.hero.focus} sizes="100vw" widths={[640, 1000, 1400, 1800]} loading="eager" /></div>
+    <div class="dc-hero-shade"></div>
+    <div class="dc-wrap" style="position:relative;height:100%">
+      <div class="dc-hero-in">
+        <span class="dc-hero-kick">{c.hero.kicker}</span>
+        <h1>{c.hero.title}</h1>
+        <p>{c.hero.text}</p>
+        <div class="dc-hero-cta">
+          <a class="dc-btn dc-g" href={c.hero.primary.href}>{c.hero.primary.label}</a>
+          <a class="dc-more" href={c.hero.secondary.href}>{c.hero.secondary.label}</a>
+        </div>
+      </div>
+      <div class="dc-badge-abs">
+        <div class="dc-badge"><div><b>{c.badge.value}</b><span>{c.badge.lines[0]}<br />{c.badge.lines[1]}</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dc-info-wrap">
+    <div class="dc-wrap">
+      <div class="dc-info">
+        {c.strip.items.map((i) => (
+          <a href={i.href}><b>{i.title}</b><p>{i.text}</p><span class="dc-more">{i.link}</span></a>
+        ))}
+        <div class="dc-ph"><DcPhoto name={c.strip.photo} alt={c.strip.alt} sizes="300px" widths={[360, 600]} /></div>
+      </div>
+    </div>
+    <div class="dc-badge-mobile"><div class="dc-badge"><div><b>{c.badge.value}</b><span>{c.badge.lines[0]}<br />{c.badge.lines[1]}</span></div></div></div>
+  </section>
+
+  <section class="dc-sec">
+    <div class="dc-wrap dc-story">
+      <div>
+        <span class="dc-lab">{c.story.label}</span>
+        <h2 class="dc-h2">{c.story.heading}</h2>
+        <p>{c.story.text}</p>
+        <div class="dc-facts-row">
+          {c.story.facts.map((f) => <div><b>{f.value}</b><span>{f.label}</span></div>)}
+        </div>
+        <a class="dc-btn" href={c.story.button.href}>{c.story.button.label}</a>
+      </div>
+      <div class="dc-ph dc-curve"><DcPhoto name={c.story.photo} alt={c.story.alt} focus={c.story.focus} sizes="(max-width: 960px) 100vw, 570px" /></div>
+    </div>
+  </section>
+
+  <section class="dc-sec">
+    <div class="dc-wrap dc-tiles">
+      <div class="dc-tcol">
+        <a class="dc-tile" href={dayTile.href}><span class="l">{dayTile.label}</span><h3>{dayTile.title}</h3><p>{dayTile.text}</p></a>
+        <div class="dc-ph"><DcPhoto name={dayTile.photo} alt={dayTile.alt} focus={dayTile.focus} sizes="(max-width: 960px) 100vw, 590px" /></div>
+      </div>
+      <div class="dc-tcol dc-tcol-2">
+        <div class="dc-ph"><DcPhoto name={boardTile.photo} alt={boardTile.alt} focus={boardTile.focus} sizes="(max-width: 960px) 100vw, 590px" /></div>
+        <a class="dc-tile dc-gold" href={boardTile.href}><span class="l">{boardTile.label}</span><h3>{boardTile.title}</h3><p>{boardTile.text}</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="dc-sec">
+    <div class="dc-wrap">
+      <div class="dc-sechead">
+        <div><span class="dc-lab">{c.academics.label}</span><h2 class="dc-h2">{c.academics.heading}</h2></div>
+        <a class="dc-more" href={c.academics.link.href}>{c.academics.link.label}</a>
+      </div>
+    </div>
+    <div class="dc-labs dc-wrap" style="width:100%">
+      {c.academics.labs.map((lab) => (
+        <a href={c.academics.link.href} class="dc-labcard">
+          {'photo' in lab && lab.photo ? <DcPhoto name={lab.photo} alt={'alt' in lab ? lab.alt : ''} sizes="(max-width: 960px) 100vw, 720px" widths={[480, 828, 1280]} /> : <span class="solid" style={`background:${'solid' in lab ? lab.solid : lab.color}`}></span>}
+          <span class="shade"></span>
+          <span class="body">
+            <i style={`background:${lab.color}`}></i>
+            <b>{lab.name}</b>
+            <span class="d">{lab.text}</span>
+            {'more' in lab && lab.more && <span class="dc-more">{lab.more}</span>}
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="dc-sec">
+    <div class="dc-wrap dc-rec">
+      <div class="dc-ph dc-rec-photo">
+        <DcPhoto name={c.record.photo} alt={c.record.alt} sizes="(max-width: 960px) 100vw, 590px" />
+        <div class="dc-rec-cap"><b>{c.record.caption.title}</b><a class="dc-more" href={c.record.caption.href}>{c.record.caption.link}</a></div>
+      </div>
+      <div class="dc-rec-navy">
+        <span class="dc-lab">{c.record.label}</span>
+        <h2 class="dc-h2">{c.record.heading}</h2>
+        {c.record.rows.map((r) => <div class="dc-rec-row"><b>{r.value}</b><span>{r.text}</span></div>)}
+        <a class="dc-btn dc-w" href={c.record.button.href}>{c.record.button.label}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="dc-news dc-newswrap">
+    <div class="dc-wrap">
+      <div class="dc-sechead">
+        <div><span class="dc-lab">{c.news.label}</span><h2 class="dc-h2">{c.news.heading}</h2></div>
+        <a class="dc-more" href={c.news.link.href}>{c.news.link.label}</a>
+      </div>
+      <div class="dc-newsgrid">
+        <a href={c.news.feature.href} class="dc-ph dc-newsfeat">
+          <DcPhoto name={c.news.feature.photo} alt={c.news.feature.alt} sizes="(max-width: 1100px) 100vw, 560px" widths={[480, 828, 1200]} />
+          <span class="shade"></span>
+          <span class="body"><span class="k">{c.news.feature.kicker}</span><b>{c.news.feature.title}</b><span class="dc-more">{c.news.feature.link}</span></span>
+        </a>
+        {c.news.cards.map((n) => (
+          <a href={n.href} class="dc-ncard">
+            <div class="dc-ph"><DcPhoto name={n.photo} sizes="(max-width: 700px) 100vw, 400px" widths={[480, 800]} /></div>
+            <div class="body">
+              <b>{n.title}</b>
+              <p><span><DcIcon name="calendar" size={16} />{n.date}</span><span><DcIcon name="pin" size={16} />{n.place}</span></p>
+              <span class="dc-more">{n.link}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</DesignCLayout>
